@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Gran Empresa</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+.seccion{display:none;}
+.activa{display:block;}
+</style>
+</head>
+
+<body class="bg-light">
+
+<nav class="navbar navbar-dark bg-dark">
+<div class="container-fluid">
+<a class="navbar-brand" onclick="navegar('inicio')">LA GRAN EMPRESA</a>
+
+<ul class="navbar-nav flex-row gap-3">
+
+<li class="nav-item dropdown">
+<a class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Catálogos</a>
+<ul class="dropdown-menu">
+<li><a class="dropdown-item" onclick="abrirCatalogo('Productos')">Productos</a></li>
+<li><a class="dropdown-item" onclick="abrirCatalogo('Conceptos')">Conceptos</a></li>
+<li><a class="dropdown-item" onclick="abrirCatalogo('Destinos')">Destinos</a></li>
+<li><a class="dropdown-item" onclick="abrirCatalogo('Unidades')">Unidades</a></li>
+</ul>
+</li>
+
+<li class="nav-item dropdown">
+<a class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Documentos</a>
+<ul class="dropdown-menu">
+<li><a class="dropdown-item">Entradas</a></li>
+<li><a class="dropdown-item">Salidas</a></li>
+</ul>
+</li>
+
+</ul>
+</div>
+</nav>
+
+<div class="container mt-4">
+
+<div id="vista-inicio" class="seccion activa text-center">
+<h1>Sistema de Almacén</h1>
+</div>
+
+<div id="vista-catalogos" class="seccion">
+<h3 id="titulo-catalogo"></h3>
+
+<form id="formCatalogo">
+<input class="form-control mb-2" id="cat-nombre" placeholder="Nombre" required>
+<input class="form-control mb-2" id="cat-desc" placeholder="Descripción">
+
+<button class="btn btn-primary">Guardar</button>
+</form>
+
+<hr>
+
+<table class="table" id="tablaDatos">
+<thead>
+<tr><th>ID</th><th>Nombre</th><th>Descripción</th></tr>
+</thead>
+<tbody></tbody>
+</table>
+
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
